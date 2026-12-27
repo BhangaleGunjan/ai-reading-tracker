@@ -1,0 +1,53 @@
+{
+  "feature_cols": [
+    "day_index",
+    "page_count",
+    "pages_remaining",
+    "pct_complete",
+    "avg_rating",
+    "is_dense_genre",
+    "avg_daily_pages",
+    "weekday_avg_pages",
+    "weekend_avg_pages",
+    "recent_3d_avg_pages",
+    "pace_decay_ratio",
+    "zero_day_ratio",
+    "consecutive_zero_days"
+  ],
+  "best_classifier": "XGBoost",
+  "best_regressor": "XGBoost",
+  "classification": {
+    "Logistic Regression": {
+      "accuracy": 0.8972,
+      "f1": 0.9398,
+      "roc_auc": 0.9268
+    },
+    "Random Forest": {
+      "accuracy": 0.9534,
+      "f1": 0.9723,
+      "roc_auc": 0.9886
+    },
+    "XGBoost": {
+      "accuracy": 0.9661,
+      "f1": 0.9795,
+      "roc_auc": 0.9922
+    }
+  },
+  "regression": {
+    "Linear Regression": {
+      "mae": 2.791,
+      "rmse": 3.986,
+      "r2": 0.7647
+    },
+    "Random Forest": {
+      "mae": 1.384,
+      "rmse": 2.362,
+      "r2": 0.9174
+    },
+    "XGBoost": {
+      "mae": 1.352,
+      "rmse": 2.297,
+      "r2": 0.9219
+    }
+  }
+}
