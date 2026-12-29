@@ -125,13 +125,26 @@ conn.close()
 
 # Compute current reading stats (defaults if user hasn't logged yet)
 if not live_df.empty:
-    pages_list = live_df["pages_read"].tolist()
+    live_df["log_date"] = pd.to_datetime(live_df["log_date"])
+    # Sum multiple logs on the same day, then fill missing calendar days with 0
+    daily_series = live_df.groupby("log_date")["pages_read"].sum()
+    full_range = pd.date_range(start=daily_series.index.min(), end=daily_series.index.max(), freq="D")
+    daily_series = daily_series.reindex(full_range, fill_value=0)
+
+    pages_list = daily_series.tolist()
     total_read = min(int(sum(pages_list)), page_count)
     day_index = len(pages_list)
     avg_daily = float(np.mean(pages_list))
     recent_3d = float(np.mean(pages_list[-3:]))
     zero_ratio = float(sum(1 for p in pages_list if p == 0) / len(pages_list))
     consec_zeros = compute_consecutive_zeros(pages_list)
+    # pages_list = live_df["pages_read"].tolist()
+    # total_read = min(int(sum(pages_list)), page_count)
+    # day_index = len(pages_list)
+    # avg_daily = float(np.mean(pages_list))
+    # recent_3d = float(np.mean(pages_list[-3:]))
+    # zero_ratio = float(sum(1 for p in pages_list if p == 0) / len(pages_list))
+    # consec_zeros = compute_consecutive_zeros(pages_list)
 else:
     # Sensible starter defaults so the dashboard is immediately rich
     total_read = int(page_count * 0.30)
